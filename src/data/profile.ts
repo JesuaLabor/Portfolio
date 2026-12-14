@@ -47,7 +47,7 @@ export const profile: Profile = {
   firstName: 'Jesua Labor',
   handle: '@yourhandle',
   role: 'PLACEHOLDER - your title',
-  avatarSrc: '/animated_profile.png',
+  avatarSrc: '/avatar.webp',
   verifiedLabel: 'PLACEHOLDER - what the tick means (e.g. a certification)',
   email: 'you@example.com',
   location: 'PLACEHOLDER - your city or timezone',
@@ -61,7 +61,7 @@ export const profile: Profile = {
   displayName: { line1: 'Your headline here.', line2: 'Keep it short.' },
   hero: {
     body: 'PLACEHOLDER - one line on what you do and who you do it for.',
-    portraitSrc: '/animated_profile.png',
+    portraitSrc: '/avatar.webp',
     portraitAlt: 'Portrait placeholder',
   },
   socials: [

@@ -20,7 +20,7 @@
 
   <!-- The rail avatar is above the fold on every desktop route. Keep this in
          sync with profile.avatarSrc in src/data/profile.ts. -->
-  <link rel="preload" as="image" href="/animated_profile.png" fetchpriority="high" media="(min-width: 1100px)" />
+  <link rel="preload" as="image" type="image/webp" href="/avatar.webp" fetchpriority="high" media="(min-width: 1100px)" />
 
   <!-- Open Graph / social share. og:image must be an absolute URL once you deploy. -->
   <meta property="og:type" content="website" />
@@ -28,7 +28,9 @@
   <meta property="og:title" content="Jesua Labor - Your Title" />
   <meta property="og:description" content="PLACEHOLDER - one sentence on what you do and who you do it for." />
   <!-- <meta property="og:url" content="https://yoursite.com/" /> -->
+  <!-- Once deployed, uncomment and use your real domain (public/share.png is 1200x630). -->
   <!-- <meta property="og:image" content="https://yoursite.com/share.png" /> -->
+  <!-- <meta name="twitter:image" content="https://yoursite.com/share.png" /> -->
   <meta name="twitter:card" content="summary_large_image" />
 
   <!-- Theme before first paint: no flash of the wrong palette. Default is

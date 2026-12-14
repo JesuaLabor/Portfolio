@@ -21,7 +21,7 @@ Every spot that needs your content says **PLACEHOLDER** and describes what goes 
 | What | Where |
 |---|---|
 | Name, handle, photo, email, socials, Home headline | `src/data/profile.ts` (start here) |
-| Your photo | `public/avatar.svg` (or point `avatarSrc` at a `.webp`/`.png`) |
+| Your photo | `public/avatar.webp` (square, ~512px; point `avatarSrc` elsewhere if you rename it) |
 | Page headlines and copy | the top of each page component: `ProjectsGrid`, `ServicesGrid`, `ShowcaseGrid`, `TestimonialsGrid`, `AboutGrid`, `ContactGrid` in `src/components/` |
 | Funnel pages and websites (the 3D carousel) | `src/data/funnels.ts` + HTML files in `public/funnels/` and `public/samples/` |
 | Projects, apps, side builds | `src/data/projects.ts`, `src/data/ai-stack.ts` |
