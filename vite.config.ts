@@ -11,7 +11,7 @@ export default defineConfig({
   },
   server: {
     port: 5173,
-    strictPort: true,
+    strictPort: false,
     // Dev-time security headers. In production these MUST be set at the
     // reverse proxy (Nginx) along with CSP, HSTS, and a stricter
     // Permissions-Policy. Do not duplicate them in Nginx config blindly -

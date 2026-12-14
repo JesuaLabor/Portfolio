@@ -7,6 +7,8 @@ Stack: Vite 6, React 19, TypeScript, plain CSS custom properties, Three.js, GSAP
 ## Run it
 
 ```bash
+./run_project.sh   # installs dependencies if missing and starts Vite dev server
+# or manually:
 npm install
 npm run dev        # http://localhost:5173
 npm run build      # typecheck + production build to dist/
