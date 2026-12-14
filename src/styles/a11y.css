@@ -14,8 +14,20 @@
   font-family: var(--font-display);
 }
 @media (max-width: 1099px) {
-  /* clear the bottom tab bar on phones */
-  .a11y { left: 14px; bottom: calc(94px + env(safe-area-inset-bottom, 0px)); }
+  /* Phones: sit in the top bar, left of the theme switch (44px, 16px in on
+     inner pages, 20px in and 14px lower in Home's header). The tab bar owns
+     the bottom, so nothing floats over the cards. */
+  .a11y { left: auto; bottom: auto; right: 68px; top: calc(14px + env(safe-area-inset-top, 0px)); }
+  .a11y--home { right: 72px; top: calc(28px + env(safe-area-inset-top, 0px)); }
+  .a11y .a11y__button { width: 44px; height: 44px; }
+  .a11y .a11y__panel {
+    left: auto;
+    right: 0;
+    bottom: auto;
+    top: calc(100% + 12px);
+    transform: translateY(-8px) scale(0.98);
+    transform-origin: top right;
+  }
 }
 
 .a11y__button {

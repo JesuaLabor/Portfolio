@@ -107,7 +107,7 @@ export default function App() {
         </main>
       </div>
       {phone && <TabBar />}
-      <AccessMenu />
+      <AccessMenu home={pathname === '/'} />
     </>
   )
 }

@@ -20,7 +20,7 @@ const SWITCHES: { key: 'contrast' | 'motion' | 'links'; label: string; desc: str
   { key: 'links', label: 'Underline links', desc: 'Every link gets a line' },
 ]
 
-export default function AccessMenu() {
+export default function AccessMenu({ home = false }: { home?: boolean }) {
   const [open, setOpen] = useState(false)
   const [prefs, setPrefs] = useState<A11yPrefs>(readPrefs)
   const panelRef = useRef<HTMLDivElement>(null)
@@ -55,7 +55,7 @@ export default function AccessMenu() {
   const changed = prefs.text !== 'md' || prefs.contrast || prefs.motion || prefs.links
 
   return (
-    <div className={`a11y${open ? ' is-open' : ''}`} data-widget="a11y">
+    <div className={`a11y${open ? ' is-open' : ''}${home ? ' a11y--home' : ''}`} data-widget="a11y">
       <div
         className="a11y__panel"
         role="dialog"

@@ -100,8 +100,8 @@
   .home,
   .pgrid { padding-top: calc(22px + env(safe-area-inset-top, 0px)); }
   .shell__panel { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
-  /* Inner pages float the theme switch top-right; keep the head clear of it. */
-  .pgrid__head { padding-right: 56px; }
+  /* Inner pages float the theme and accessibility switches top-right; keep the head clear of both. */
+  .pgrid__head { padding-right: 108px; }
 
   /* ---------- Home: profile header ---------- */
   .hprofile {
@@ -142,6 +142,8 @@
   .hprofile__visits { color: var(--orange-ink); font-weight: 600; }
   .hprofile__visits::before { content: ' · '; color: var(--muted); font-weight: 400; }
   .hprofile__theme { margin-left: auto; }
+  /* room for the floating accessibility button left of the theme switch */
+  .hprofile__who { padding-right: 52px; }
 
   .home__head { gap: 12px; }
   .home__headline { flex-direction: column; }
