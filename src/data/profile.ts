@@ -43,11 +43,11 @@ export type Profile = {
 }
 
 export const profile: Profile = {
-  name: 'Your Name',
-  firstName: 'Your Name',
+  name: 'Jesua Labor',
+  firstName: 'Jesua Labor',
   handle: '@yourhandle',
   role: 'PLACEHOLDER - your title',
-  avatarSrc: '/avatar.svg',
+  avatarSrc: '/animated_profile.png',
   verifiedLabel: 'PLACEHOLDER - what the tick means (e.g. a certification)',
   email: 'you@example.com',
   location: 'PLACEHOLDER - your city or timezone',
@@ -61,7 +61,7 @@ export const profile: Profile = {
   displayName: { line1: 'Your headline here.', line2: 'Keep it short.' },
   hero: {
     body: 'PLACEHOLDER - one line on what you do and who you do it for.',
-    portraitSrc: '/avatar.svg',
+    portraitSrc: '/animated_profile.png',
     portraitAlt: 'Portrait placeholder',
   },
   socials: [

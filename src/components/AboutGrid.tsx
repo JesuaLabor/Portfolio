@@ -146,7 +146,7 @@ export default function AboutGrid() {
 
         <div className="agrid__portrait">
           <img
-            src="/avatar.svg"
+            src="/animated_profile.png"
             alt="Portrait placeholder"
             loading="eager"
             decoding="async"
