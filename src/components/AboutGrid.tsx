@@ -67,24 +67,21 @@ export default function AboutGrid() {
           {`Hi, I’m ${profile.firstName}.`}
         </h1>
         <p className="pgrid__lede">
-          PLACEHOLDER - tell me what to put here: one line on what you do.
+          {profile.hero.body}
         </p>
       </header>
 
       <div className="home__glass agrid__glass">
         <div className="agrid__copy">
           <p className="agrid__lead">
-            Your big statement goes here, in one or two lines.
-            <span> A softer second half that finishes the thought.</span>
+            Build once.
+            <span> Runs forever.</span>
           </p>
 
           <p className="agrid__note">
-            <strong>Your company name</strong>, and{' '}
-            <a className="agrid__link" href="#">
-              your product
-            </a>{' '}
-            - PLACEHOLDER - tell me what to put here: two sentences on your company, what
-            you sell or build, and who it is for.
+            I’m a <strong>software developer</strong> based in {profile.location}, with three
+            years of experience building software that stays fast and reliable long after it
+            ships.
           </p>
 
           <ul className="agrid__caps" role="list">
@@ -127,17 +124,22 @@ export default function AboutGrid() {
               </span>
               <span className="agrid__cell-copy">
                 <span className="agrid__cell-title">{profile.location}</span>
-                <span className="agrid__cell-meta">Timezone · working hours</span>
+                <span className="agrid__cell-meta">GMT+8 · Philippine Time</span>
               </span>
             </span>
 
-            <a className="agrid__cell agrid__cell--wide" href="#">
-              <span className="agrid__cell-mark agrid__cell-mark--plain">
-                <img src="/placeholders/logo.svg" alt="" loading="lazy" decoding="async" />
+            <a
+              className="agrid__cell agrid__cell--wide"
+              href="https://github.com/JesuaLabor/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span className="agrid__cell-mark agrid__cell-mark--img">
+                <img src="/icons/ai/github.svg" alt="" loading="lazy" decoding="async" />
               </span>
               <span className="agrid__cell-copy">
-                <span className="agrid__cell-title">Community or affiliation</span>
-                <span className="agrid__cell-meta">Your role there</span>
+                <span className="agrid__cell-title">GitHub</span>
+                <span className="agrid__cell-meta">@JesuaLabor</span>
               </span>
               <ArrowUpRight className="agrid__cell-go" size={15} weight="bold" aria-hidden="true" />
             </a>
@@ -147,7 +149,7 @@ export default function AboutGrid() {
         <div className="agrid__portrait">
           <img
             src="/avatar.webp"
-            alt="Portrait placeholder"
+            alt="Portrait of Jesua Labor"
             loading="eager"
             decoding="async"
             width={400}
