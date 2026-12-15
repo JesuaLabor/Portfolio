@@ -44,29 +44,26 @@ export type Profile = {
 
 export const profile: Profile = {
   name: 'Jesua Labor',
-  firstName: 'Jesua Labor',
-  handle: '@yourhandle',
-  role: 'PLACEHOLDER - your title',
+  firstName: 'Jesua',
+  handle: '@jesualabor',
+  role: 'Software Developer',
   avatarSrc: '/avatar.webp',
-  verifiedLabel: 'PLACEHOLDER - what the tick means (e.g. a certification)',
-  email: 'you@example.com',
-  location: 'PLACEHOLDER - your city or timezone',
-  stats: [
-    { value: '0 yrs', label: 'PLACEHOLDER' },
-    { value: '#000', label: 'PLACEHOLDER' },
-    { value: 'GMT+0', label: 'PLACEHOLDER' },
-  ],
+  verifiedLabel: 'Open to opportunities',
+  email: 'joshlabor10@gmail.com',
+  location: 'Northern Mindanao, Philippines',
+  stats: [{ value: '3 yrs', label: 'Experience' }],
   // The intro types this line, then flies it into the Home headline.
   // Keep it short: two halves, 5-8 words total.
-  displayName: { line1: 'Your headline here.', line2: 'Keep it short.' },
+  displayName: { line1: 'Build once.', line2: 'Runs forever.' },
   hero: {
-    body: 'PLACEHOLDER - one line on what you do and who you do it for.',
+    body: 'I build fast, reliable software that solves real problems.',
     portraitSrc: '/avatar.webp',
-    portraitAlt: 'Portrait placeholder',
+    portraitAlt: 'Portrait of Jesua Labor',
   },
   socials: [
-    { label: 'Facebook profile', href: '#', iconPath: '/icons/facebook.svg' },
-    { label: 'LinkedIn profile', href: '#', iconPath: '/icons/linkedin.svg' },
-    { label: 'Discord profile', href: '#', iconPath: '/icons/discord.svg' },
+    { label: 'Facebook profile', href: 'https://www.facebook.com/jesua.labor.7/', iconPath: '/icons/facebook.svg' },
+    { label: 'LinkedIn profile', href: 'https://www.linkedin.com/in/jesua-labor-a6700a2a6/', iconPath: '/icons/linkedin.svg' },
+    { label: 'GitHub profile', href: 'https://github.com/JesuaLabor/', iconPath: '/icons/github.svg' },
+    { label: 'Discord profile', href: 'https://discord.com/channels/@me/1197837767556726875', iconPath: '/icons/discord.svg' },
   ],
 }

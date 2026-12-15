@@ -70,9 +70,9 @@
     line-height: 1.2;
     color: var(--navy);
   }
-  /* Platform signal, not brand furniture: this one stays Facebook blue in
-     both themes rather than following --orange. */
-  .rail__name svg { color: var(--verified); flex-shrink: 0; }
+  /* "Open to opportunities" tick: stays green in both themes rather than
+     following --orange. */
+  .rail__name svg { color: var(--available); flex-shrink: 0; }
 
   .rail__handle {
     margin-top: 5px;
