@@ -29,6 +29,8 @@ export type Profile = {
   avatarSrc: string
   /** Tooltip / screen-reader label on the verified tick next to your name. */
   verifiedLabel: string
+  /** Shown in the Home strip. null hides the strip and the green tick. */
+  availability: string | null
   email: string
   location: string
   /** Three short proof facts shown on phones under the Home lede. */
@@ -49,6 +51,7 @@ export const profile: Profile = {
   role: 'Software Developer',
   avatarSrc: '/avatar.webp',
   verifiedLabel: 'Open to opportunities',
+  availability: 'Jobs and freelance projects · GMT+8',
   email: 'joshlabor10@gmail.com',
   location: 'Northern Mindanao, Philippines',
   stats: [{ value: '3 yrs', label: 'Experience' }],

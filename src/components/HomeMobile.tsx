@@ -20,7 +20,9 @@ export function HomeProfile() {
       <div className="hprofile__who">
         <span className="hprofile__name">
           {profile.name}
-          <SealCheck size={16} weight="fill" className="hprofile__verified" aria-label={profile.verifiedLabel} />
+          {profile.availability && (
+            <SealCheck size={16} weight="fill" className="hprofile__verified" aria-label={profile.verifiedLabel} />
+          )}
         </span>
         <span className="hprofile__handle">
           {profile.handle} · {profile.role}

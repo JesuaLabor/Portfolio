@@ -20,8 +20,8 @@ import { useIsPhone } from '@/hooks/useMediaQuery'
  *
  * On a phone the page becomes an app screen: a profile header where the rail
  * used to be, the proof stats under the lede, and the bento replaced by a
- * snap row of tiles (HomeMobile). The CTA leaves the head - the tab bar's
- * Contact action carries it on every screen.
+ * snap row of tiles (HomeMobile). The CTA leaves the head for the
+ * "Open to opportunities" strip under the lede.
  *
  * `.home__title` is also the intro's landing target: IntroOverlay measures it
  * and flies its copy into this exact rect, so the line the visitor watched
@@ -30,7 +30,7 @@ import { useIsPhone } from '@/hooks/useMediaQuery'
 export default function Home() {
   useScrollReveal()
   const phone = useIsPhone()
-  const { displayName, hero } = profile
+  const { displayName, hero, availability } = profile
 
   return (
     <section className="home" aria-labelledby="home-title">
@@ -46,13 +46,28 @@ export default function Home() {
 
           {!phone && (
             <Link className="home__cta" to="/contact">
-              Get in touch
+              {availability ? 'Hire me' : 'Get in touch'}
               <ArrowUpRight size={16} weight="bold" aria-hidden="true" />
             </Link>
           )}
         </div>
 
         <p className="home__lede">{hero.body}</p>
+        {availability && (
+          <div className="home__open">
+            <p className="home__open-text">
+              <strong>Open to opportunities</strong>
+              <span>{availability}</span>
+            </p>
+            {/* Desktop already has this button beside the headline. */}
+            {phone && (
+              <Link className="home__cta" to="/contact">
+                Hire me
+                <ArrowUpRight size={16} weight="bold" aria-hidden="true" />
+              </Link>
+            )}
+          </div>
+        )}
         {phone && <HomeStats />}
       </div>
 

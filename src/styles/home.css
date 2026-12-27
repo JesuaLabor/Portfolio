@@ -89,6 +89,36 @@
   text-wrap: pretty;
 }
 
+/* ---------- Open to opportunities ---------- */
+.home__open {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: clamp(10px, 1.4vh, 16px);
+}
+.home__open-text {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 10px;
+  padding-left: 18px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.home__open-text::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: calc(0.75em - 4px);
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--available);
+}
+.home__open-text strong { font-weight: 600; color: var(--navy); }
+
 /* The marquee still carries the horizontal inset it needed as a full-bleed
    band on the old long page. Home already supplies that padding, so drop it
    and let the strip line up with the workflow window below it. */
