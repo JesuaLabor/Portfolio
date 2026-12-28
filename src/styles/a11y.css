@@ -15,14 +15,16 @@
 }
 @media (max-width: 1099px) {
   /* Phones: sit in the top bar, left of the theme switch (44px, 16px in on
-     inner pages, 20px in and 14px lower in Home's header). The tab bar owns
-     the bottom, so nothing floats over the cards. */
-  .a11y { left: auto; bottom: auto; right: 68px; top: calc(14px + env(safe-area-inset-top, 0px)); }
-  .a11y--home { right: 72px; top: calc(28px + env(safe-area-inset-top, 0px)); }
+     inner pages, on the page margin and 14px lower in Home's header). The tab bar owns
+     the bottom. Absolute, not fixed: the document scrolls here, so the button
+     leaves with the header instead of covering the text. */
+  .a11y { position: absolute; left: auto; bottom: auto; right: 68px; top: calc(14px + env(safe-area-inset-top, 0px)); }
+  .a11y--home { right: calc(var(--panel-x) + 52px); top: calc(28px + env(safe-area-inset-top, 0px)); }
   .a11y .a11y__button { width: 44px; height: 44px; }
   .a11y .a11y__panel {
     left: auto;
-    right: 0;
+    /* under the theme switch too, so it fits the narrowest phones */
+    right: -52px;
     bottom: auto;
     top: calc(100% + 12px);
     transform: translateY(-8px) scale(0.98);
