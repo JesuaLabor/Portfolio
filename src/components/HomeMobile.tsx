@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { SealCheck, ArrowUpRight, Play, Stack, Coffee } from '@/components/slab'
 import { profile } from '@/data/profile'
+import { isRouteLive, sections } from '@/data/sections'
 import ThemeButton from './ThemeButton'
 
 /**
@@ -47,11 +48,11 @@ export function HomeStats() {
 }
 
 const TILES = [
-  { n: '01', label: 'Projects', to: '/projects', title: 'PLACEHOLDER - projects headline', desc: 'Tell me what to put here.', img: '/placeholders/project-1.jpg' },
-  { n: '02', label: 'Services', to: '/services', title: 'PLACEHOLDER - services headline', desc: 'Tell me what to put here.', Icon: Stack, dark: true },
-  { n: '03', label: 'Showcase', to: '/showcase', title: 'PLACEHOLDER - your flagship', desc: 'Tell me what to put here.', Icon: Coffee, dark: true, accent: true },
-  { n: '04', label: 'Testimonials', to: '/testimonials', title: 'PLACEHOLDER - testimonials headline', desc: 'Tell me what to put here.', img: '/placeholders/testimonial-1.jpg' },
-  { n: '05', label: 'About', to: '/about', title: `Hi, I'm ${profile.firstName}.`, desc: 'PLACEHOLDER - one line about you.', img: profile.avatarSrc },
+  { label: 'Projects', to: '/projects', title: 'PLACEHOLDER - projects headline', desc: 'Tell me what to put here.', img: '/placeholders/project-1.jpg' },
+  { label: 'Services', to: '/services', title: 'PLACEHOLDER - services headline', desc: 'Tell me what to put here.', Icon: Stack, dark: true },
+  { label: 'Showcase', to: '/showcase', title: 'PLACEHOLDER - your flagship', desc: 'Tell me what to put here.', Icon: Coffee, dark: true, accent: true },
+  { label: 'Testimonials', to: '/testimonials', title: 'PLACEHOLDER - testimonials headline', desc: 'Tell me what to put here.', img: '/placeholders/testimonial-1.jpg' },
+  { label: 'About', to: '/about', title: `Hi, I'm ${profile.firstName}.`, desc: 'PLACEHOLDER - one line about you.', img: profile.avatarSrc },
 ] as const
 
 export function HomeExplore() {
@@ -62,10 +63,10 @@ export function HomeExplore() {
         <span className="hsec__aside">Swipe</span>
       </div>
       <ul className="htiles" role="list">
-        {TILES.map((t) => (
+        {TILES.filter((t) => isRouteLive(t.to)).map((t, i) => (
           <li key={t.to}>
             <Link to={t.to} className={`htile${'dark' in t && t.dark ? ' htile--dark' : ''}${'accent' in t && t.accent ? ' htile--accent' : ''}`}>
-              <span className="htile__n">{t.n} {t.label}</span>
+              <span className="htile__n">0{i + 1} {t.label}</span>
               {'img' in t ? (
                 <img className="htile__img" src={t.img} alt="" loading="lazy" />
               ) : (
@@ -81,21 +82,25 @@ export function HomeExplore() {
         ))}
       </ul>
 
-      <div className="hsec">
-        <h2 className="hsec__title">What clients say</h2>
-        <Link to="/testimonials" className="hsec__aside">See all</Link>
-      </div>
-      <Link to="/testimonials" className="hproof">
-        <span className="hproof__thumb">
-          <img src="/placeholders/testimonial-1.jpg" alt="" width={96} height={96} loading="lazy" />
-          <span className="hproof__play" aria-hidden="true"><Play size={14} weight="fill" /></span>
-        </span>
-        <span className="hproof__copy">
-          <span className="hproof__kicker">Client testimonial · 0:00</span>
-          <span className="hproof__title">PLACEHOLDER - tell me what to put here: a one-line teaser for your best testimonial.</span>
-          <span className="hproof__meta">PLACEHOLDER - client role</span>
-        </span>
-      </Link>
+      {sections.testimonials && (
+        <>
+          <div className="hsec">
+            <h2 className="hsec__title">What clients say</h2>
+            <Link to="/testimonials" className="hsec__aside">See all</Link>
+          </div>
+          <Link to="/testimonials" className="hproof">
+            <span className="hproof__thumb">
+              <img src="/placeholders/testimonial-1.jpg" alt="" width={96} height={96} loading="lazy" />
+              <span className="hproof__play" aria-hidden="true"><Play size={14} weight="fill" /></span>
+            </span>
+            <span className="hproof__copy">
+              <span className="hproof__kicker">Client testimonial · 0:00</span>
+              <span className="hproof__title">PLACEHOLDER - tell me what to put here: a one-line teaser for your best testimonial.</span>
+              <span className="hproof__meta">PLACEHOLDER - client role</span>
+            </span>
+          </Link>
+        </>
+      )}
     </>
   )
 }

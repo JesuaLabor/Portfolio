@@ -18,6 +18,7 @@ import {
 import { gymFunnel, bookingFunnel, websiteFunnel, type Funnel } from '@/data/funnels'
 import { aiStack, type StackNode } from '@/data/ai-stack'
 import { profile } from '@/data/profile'
+import { sections } from '@/data/sections'
 
 /**
  * Home's showcase: one card per rail view, each an index of what that view
@@ -82,9 +83,12 @@ function CardHead({
 export default function HomeBento() {
   const half = Math.ceil(AI_BUILDS.length / 2)
   const toolRows = [AI_BUILDS.slice(0, half), AI_BUILDS.slice(half)]
+  // Desktop cells in use, out of 8. bento.css widens cards to fill the rest.
+  const cells =
+    4 + Number(sections.aiBuilds) + Number(sections.credentials) + 2 * Number(sections.testimonials)
 
   return (
-    <nav className="bento" aria-label="Explore the portfolio">
+    <nav className="bento" data-cells={cells} aria-label="Explore the portfolio">
       {/* Projects: the funnel thumbnails drift upward on a looped track. */}
       <Link to="/projects" className="bento__card bento__card--projects">
         <CardHead Icon={FolderOpen} title="Projects" desc="PLACEHOLDER - one line on what your projects are." />
@@ -113,37 +117,41 @@ export default function HomeBento() {
 
       {/* AI builds: the systems from the Projects tree, two chip rows
           scrolling against each other. */}
-      <Link to="/projects" className="bento__card bento__card--ai">
-        <CardHead Icon={Robot} title="AI Builds" desc="PLACEHOLDER - one line on your AI or side builds." />
-        <div className="bento__media bento__chips" aria-hidden="true">
-          {toolRows.map((row, r) => (
-            <div key={r} className="bento__chip-row" data-dir={r ? 'right' : 'left'}>
-              <div className="bento__chip-track">
-                {[...row, ...row].map((n, i) => (
-                  <span key={`${n.id}-${i}`} className="bento__chip" data-status={n.status}>
-                    <n.Icon size={15} weight="duotone" />
-                    {n.name}
-                  </span>
-                ))}
+      {sections.aiBuilds && (
+        <Link to="/projects" className="bento__card bento__card--ai">
+          <CardHead Icon={Robot} title="AI Builds" desc="PLACEHOLDER - one line on your AI or side builds." />
+          <div className="bento__media bento__chips" aria-hidden="true">
+            {toolRows.map((row, r) => (
+              <div key={r} className="bento__chip-row" data-dir={r ? 'right' : 'left'}>
+                <div className="bento__chip-track">
+                  {[...row, ...row].map((n, i) => (
+                    <span key={`${n.id}-${i}`} className="bento__chip" data-status={n.status}>
+                      <n.Icon size={15} weight="duotone" />
+                      {n.name}
+                    </span>
+                  ))}
+                </div>
               </div>
-            </div>
-          ))}
-        </div>
-      </Link>
+            ))}
+          </div>
+        </Link>
+      )}
 
       {/* Credentials: the badge that matters, on its plate. */}
-      <Link to="/about" className="bento__card bento__card--creds">
-        <CardHead Icon={Medal} title="Credentials" desc="PLACEHOLDER - your main certification." />
-        <div className="bento__media bento__badge" aria-hidden="true">
-          <span className="bento__badge-ring">
-            <img src="/placeholders/badge.svg" alt="" width={72} height={72} />
-          </span>
-          <span className="bento__badge-tag">
-            <SealCheck size={14} weight="fill" />
-            Your Credential
-          </span>
-        </div>
-      </Link>
+      {sections.credentials && (
+        <Link to="/about" className="bento__card bento__card--creds">
+          <CardHead Icon={Medal} title="Credentials" desc="PLACEHOLDER - your main certification." />
+          <div className="bento__media bento__badge" aria-hidden="true">
+            <span className="bento__badge-ring">
+              <img src="/placeholders/badge.svg" alt="" width={72} height={72} />
+            </span>
+            <span className="bento__badge-tag">
+              <SealCheck size={14} weight="fill" />
+              Your Credential
+            </span>
+          </div>
+        </Link>
+      )}
 
       {/* Services: the five offers as a compact index. */}
       <Link to="/services" className="bento__card bento__card--services">
@@ -167,27 +175,29 @@ export default function HomeBento() {
       </Link>
 
       {/* Testimonials: client cards drifting up a clipped column. */}
-      <Link to="/testimonials" className="bento__card bento__card--quotes">
-        <CardHead Icon={Quotes} title="Testimonials" desc="PLACEHOLDER - one line on your clients." />
-        <div className="bento__media bento__reviews" aria-hidden="true">
-          <div className="bento__reviews-track">
-            {[...CLIENTS, ...CLIENTS].map((c, i) => (
-              <span key={i} className="bento__review">
-                <span className="bento__review-top">
-                  {c.logo ? (
-                    <img src={c.logo} alt="" width={18} height={18} />
-                  ) : (
-                    <Quotes size={14} weight="fill" />
-                  )}
-                  <b>{c.name}</b>
+      {sections.testimonials && (
+        <Link to="/testimonials" className="bento__card bento__card--quotes">
+          <CardHead Icon={Quotes} title="Testimonials" desc="PLACEHOLDER - one line on your clients." />
+          <div className="bento__media bento__reviews" aria-hidden="true">
+            <div className="bento__reviews-track">
+              {[...CLIENTS, ...CLIENTS].map((c, i) => (
+                <span key={i} className="bento__review">
+                  <span className="bento__review-top">
+                    {c.logo ? (
+                      <img src={c.logo} alt="" width={18} height={18} />
+                    ) : (
+                      <Quotes size={14} weight="fill" />
+                    )}
+                    <b>{c.name}</b>
+                  </span>
+                  <span className="bento__review-role">{c.role}</span>
+                  <span className="bento__review-work">{c.work}</span>
                 </span>
-                <span className="bento__review-role">{c.role}</span>
-                <span className="bento__review-work">{c.work}</span>
-              </span>
-            ))}
+              ))}
+            </div>
           </div>
-        </div>
-      </Link>
+        </Link>
+      )}
     </nav>
   )
 }

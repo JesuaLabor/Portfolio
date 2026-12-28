@@ -22,6 +22,11 @@
   }
   .bento__card--projects { grid-column: span 2; }
   .bento__card--quotes   { grid-column: span 2; }
+  /* Sections can be switched off (data/sections.ts). The remaining cards
+     widen so the 4x2 grid never shows a hole. */
+  .bento:is([data-cells='4'], [data-cells='5'], [data-cells='6']) .bento__card--projects { grid-row: span 2; }
+  .bento:is([data-cells='4'], [data-cells='5'], [data-cells='7']) .bento__card--services { grid-column: span 2; }
+  .bento[data-cells='4'] .bento__card--about { grid-column: span 2; }
 }
 
 .bento__card {

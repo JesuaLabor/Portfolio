@@ -1,6 +1,7 @@
 import type { CSSProperties } from 'react'
 import { ArrowUpRight, MapPin } from '@/components/slab'
 import { profile } from '@/data/profile'
+import { sections } from '@/data/sections'
 
 /**
  * AboutGrid - the About view as a fixed viewport.
@@ -108,15 +109,17 @@ export default function AboutGrid() {
 
           {/* One plate, two cells sharing a mark / title / meta anatomy. */}
           <div className="agrid__bar">
-            <span className="agrid__cell">
-              <span className="agrid__cell-mark agrid__cell-mark--img">
-                <img src="/placeholders/badge.svg" alt="" loading="lazy" decoding="async" />
+            {sections.credentials && (
+              <span className="agrid__cell">
+                <span className="agrid__cell-mark agrid__cell-mark--img">
+                  <img src="/placeholders/badge.svg" alt="" loading="lazy" decoding="async" />
+                </span>
+                <span className="agrid__cell-copy">
+                  <span className="agrid__cell-title">Credential name</span>
+                  <span className="agrid__cell-meta">Credential ID</span>
+                </span>
               </span>
-              <span className="agrid__cell-copy">
-                <span className="agrid__cell-title">Credential name</span>
-                <span className="agrid__cell-meta">Credential ID</span>
-              </span>
-            </span>
+            )}
 
             <span className="agrid__cell">
               <span className="agrid__cell-mark">

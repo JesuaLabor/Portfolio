@@ -167,6 +167,8 @@
   text-decoration: none;
 }
 .agrid__cell + .agrid__cell { box-shadow: inset 1px 0 0 var(--line); }
+/* No credential: the location takes the whole first row. */
+.agrid__cell:first-child:nth-last-child(2) { grid-column: 1 / -1; }
 /* The third fact is a link, not a credential, so it gets its own full-width
    row under the pair rather than a third column that would squeeze all three. */
 .agrid__cell + .agrid__cell--wide {

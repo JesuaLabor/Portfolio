@@ -6,6 +6,7 @@ import Home from '@/components/Home'
 import NotFound from '@/components/NotFound'
 import { restorePerfTier } from '@/lib/perf'
 import { restorePrefs } from '@/lib/a11y'
+import { sections } from '@/data/sections'
 
 // Every route but Home is its own chunk: the first visit only pays for Home.
 const ProjectsView = lazy(() => import('@/views/ProjectsView'))
@@ -65,8 +66,8 @@ createRoot(container).render(
           <Route path="/" element={<Home />} />
           <Route path="/projects" element={<ProjectsView />} />
           <Route path="/services" element={<ServicesView />} />
-          <Route path="/showcase" element={<ShowcaseView />} />
-          <Route path="/testimonials" element={<TestimonialsGrid />} />
+          {sections.showcase && <Route path="/showcase" element={<ShowcaseView />} />}
+          {sections.testimonials && <Route path="/testimonials" element={<TestimonialsGrid />} />}
           <Route path="/about" element={<AboutGrid />} />
           <Route path="/contact" element={<ContactGrid />} />
         </Route>
